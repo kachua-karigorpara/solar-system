@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>সৌরজগৎ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;700&family=Sora:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="images/logo.png">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="images/logo.png" alt="সংঘের লোগো" width="36" height="44"><p><span data-t="org1">কচুয়া কারিগর পাড়া</span><span data-t="org2">সমাজ কল্যাণ যুব সংঘ</span></p></div>
+    <button id="lang" type="button">English</button>
+    <h1 data-t="title">সৌরজগৎ</h1>
+    <p data-t="intro">কোনো গ্রহ সম্পর্কে জানতে তার ওপর চাপ দিন।</p>
+  </header>
+
+  <main>
+    <div>
+      <canvas id="space" role="img" aria-label="Eight planets orbiting the Sun"></canvas>
+      <div id="zoom">
+        <button id="out" type="button" aria-label="Zoom out">−</button>
+        <output id="level">1×</output>
+        <button id="in" type="button" aria-label="Zoom in">+</button>
+        <button id="reset" type="button" aria-label="Reset view">⌂</button>
+      </div>
+    </div>
+
+    <aside>
+      <section class="controls">
+        <button id="play" type="button">থামান</button>
+        <button id="live" type="button">লাইভ দেখুন</button>
+        <label><span data-t="speed">গতি</span> <input id="speed" type="range" min="0" max="4" step="0.1" value="0.4"></label>
+        <label><input id="orbits" type="checkbox" checked> <span data-t="orbits">কক্ষপথ</span></label>
+        <label><input id="names" type="checkbox" checked> <span data-t="names">নাম</span></label>
+        <label><input id="trails" type="checkbox" checked> <span data-t="trails">চাঁদের গতিপথ</span></label>
+      </section>
+
+      <nav id="list" aria-label="Planets"></nav>
+
+      <section id="now" hidden></section>
+      <section id="info" aria-live="polite"></section>
+      <small data-t="note">আকার ও দূরত্ব প্রকৃত অনুপাতে দেখানো হয়নি।</small>
+    </aside>
+  </main>
+
+  <div class="gw" id="map"><section class="gbox" aria-label="World map">
+  <div class="ghead"><div><h2 id="gTitle"></h2><small id="gUtc"></small></div>
+    <div class="gbtn" id="gBtn">
+      <button data-a="live"></button><button data-a="anim"></button><button data-a="globe"></button><button data-a="flat"></button><button data-a="play"></button><button data-a="ruler"></button>
+      <button data-a="day"></button><button data-a="night"></button>
+      <button data-a="map"></button><button data-a="sat"></button>
+      <button data-a="home" aria-label="Reset">⌂</button><button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button>
+    </div></div>
+  <div class="gst" id="gStage"><canvas id="gCv"></canvas><div id="gMoon"></div></div>
+  <ul id="gList"></ul>
+  <p id="gNote"></p>
+</section></div>
+<section class="sky-sec" id="solar">
+  <h2>সূর্য, পৃথিবী ও চাঁদ অবস্থান</h2>
+  <canvas id="sky" width="900" height="570" aria-label="সূর্যের চারদিকে পৃথিবী এবং পৃথিবীর চারদিকে চাঁদ ঘুরছে"></canvas>
+  <div class="controls">
+    <button id="liveBtn" type="button"></button>
+    <button id="skyToggle" type="button">থামান</button>
+    <label>গতি <input id="skySpeed" type="range" min="0.2" max="3" step="0.1" value="0.2" autocomplete="off"></label>
+    <label>জুম <input id="skyZoom" type="range" min="1" max="5" step="0.1" value="1"></label>
+    <label>দেখুন <select id="focus">
+      <option value="earth">পৃথিবী</option>
+      <option value="moon">চাঁদ</option>
+      <option value="sun">সূর্য</option>
+    </select></label>
+  </div>
+  <ul id="liveData" aria-label="Live data"></ul>
+  <ul class="distances">
+    <li class="se">সূর্য থেকে পৃথিবী: গড়ে প্রায় ১৪ কোটি ৯৬ লক্ষ কিমি</li>
+    <li class="em">পৃথিবী থেকে চাঁদ: গড়ে প্রায় ৩ লক্ষ ৮৪ হাজার কিমি</li>
+  </ul>
+  <p>প্রথম দূরত্বটি দ্বিতীয়টির প্রায় ৩৮৯ গুণ। পর্দায় ধরানোর জন্য ছবির আকার ও দূরত্ব আসল অনুপাতে আঁকা হয়নি।</p>
+  <section id="compass"></section>
+</section>
+<section id="weather">
+  <h2></h2>
+  <p class="wx-top"><span id="wxTime" aria-live="polite"></span> <button id="wxLoad" type="button"></button></p>
+  <div id="wxMap"></div>
+  <p id="wxPick" aria-live="polite"></p>
+  <p id="wxRain"></p>
+  <h3></h3><ul id="wxBd"></ul>
+  <h3></h3><ul id="wxWorld"></ul>
+  <p><small>Open-Meteo.com</small></p>
+</section>
+<section id="sources">
+<h2 data-bn="তথ্যসূত্র" data-en="Data sources">তথ্যসূত্র</h2>
+<ul>
+<li data-bn="গ্রহের অবস্থান: <a href='https://ssd.jpl.nasa.gov' target='_blank' rel='noopener'>NASA JPL</a> এর আনুমানিক কক্ষপথ-উপাত্ত থেকে হিসাব করা" data-en="Planet positions: calculated from <a href='https://ssd.jpl.nasa.gov' target='_blank' rel='noopener'>NASA JPL</a> approximate orbital elements">গ্রহের অবস্থান: <a href='https://ssd.jpl.nasa.gov' target='_blank' rel='noopener'>NASA JPL</a> এর আনুমানিক কক্ষপথ-উপাত্ত থেকে হিসাব করা</li>
+<li data-bn="সূর্য, চাঁদ ও দিক: জ্যোতির্বিজ্ঞানের আনুমানিক সূত্র ও আপনার ডিভাইসের ঘড়ি" data-en="Sun, Moon and directions: approximate astronomical formulas and your device clock">সূর্য, চাঁদ ও দিক: জ্যোতির্বিজ্ঞানের আনুমানিক সূত্র ও আপনার ডিভাইসের ঘড়ি</li>
+<li data-bn="পৃথিবীর ছবি: নাসা (বিশ্ব মানচিত্রে three-globe, jsDelivr এর মাধ্যমে)" data-en="Earth imagery: NASA (world map via three-globe on jsDelivr)">পৃথিবীর ছবি: নাসা (বিশ্ব মানচিত্রে three-globe, jsDelivr এর মাধ্যমে)</li>
+<li data-bn="দেশের সীমানা: Natural Earth (world-atlas, jsDelivr)" data-en="Country borders: Natural Earth (world-atlas, jsDelivr)">দেশের সীমানা: Natural Earth (world-atlas, jsDelivr)</li>
+<li data-bn="আবহাওয়া: <a href='https://open-meteo.com' target='_blank' rel='noopener'>Open-Meteo.com</a> (CC BY 4.0)" data-en="Weather: <a href='https://open-meteo.com' target='_blank' rel='noopener'>Open-Meteo.com</a> (CC BY 4.0)">আবহাওয়া: <a href='https://open-meteo.com' target='_blank' rel='noopener'>Open-Meteo.com</a> (CC BY 4.0)</li>
+<li data-bn="সূর্য-পৃথিবী-চাঁদ ও বিশ্ব মানচিত্রের নকশা: kachua-karigorpara.github.io/weather" data-en="Sun-Earth-Moon and world map design: kachua-karigorpara.github.io/weather">সূর্য-পৃথিবী-চাঁদ ও বিশ্ব মানচিত্রের নকশা: kachua-karigorpara.github.io/weather</li>
+</ul>
+</section>
+<script src="js/sources.js"></script>
+
+
+
+
+  <script src="js/pictures.js"></script>
+<script src="js/sky.js"></script>
+  <script src="js/script.js"></script>
+<script src="js/earth-texture.js"></script>
+<script src="js/sun-earth-moon.js"></script>
+<script src="js/world-map.js"></script>
+<script src="js/language.js"></script>
+<script src="js/weather.js"></script>
+</body>
+</html>

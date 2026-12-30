@@ -1,0 +1,131 @@
+:root { --sky:#12213b; --panel:#1a2d4f; --line:#34507c; --text:#eef3fb; --muted:#a9bad6; --sun:#ffb627; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--sky); color: var(--text); font: 15px/1.6 Sora, "Hind Siliguri", system-ui, sans-serif; padding: 20px 14px; }
+header { text-align: center; margin-bottom: 12px; }
+#lang { display: block; margin: 0 0 8px auto; border-color: var(--sun); }
+h1 { font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.2; }
+header p, small { color: var(--muted); }
+main { display: grid; gap: 20px; max-width: 1100px; margin: auto; align-items: start; }
+canvas { width: 100%; aspect-ratio: 1; display: block; cursor: pointer; }
+aside { display: grid; gap: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+label { display: flex; align-items: center; gap: 6px; }
+input { accent-color: var(--sun); }
+button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+#play { background: var(--sun); border-color: var(--sun); color: #221600; font-weight: 700; min-width: 96px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav button[aria-pressed="true"] { border-color: var(--sun); color: var(--sun); }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+#compass, #now, #info { background: var(--panel); border-radius: 16px; padding: 18px; }
+#compass h2, #now h2, #info h2 { color: var(--sun); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin-top: 10px; }
+dt { color: var(--muted); }
+@media (min-width: 850px) {
+  main { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  canvas { max-height: 85vh; object-fit: contain; }
+  aside { padding-top: 24px; }
+}
+#live[aria-pressed="true"] { border-color: #ff6b6b; color: #ff8a8a; }
+button:disabled, input:disabled { opacity: .4; }
+#compass h2 { font-size: 1.1rem; }
+#compass svg { display: block; width: 100%; max-width: 300px; margin: 8px auto; fill: var(--text); font-size: 12px; }
+#zoom { display: flex; justify-content: center; align-items: center; gap: 10px; }
+#zoom button { width: 46px; height: 46px; padding: 0; font-size: 22px; }
+#level { min-width: 52px; text-align: center; }
+canvas { touch-action: pan-y; }
+canvas.zoomed { touch-action: none; }
+.modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.modes button[aria-pressed="true"] { border-color: var(--sun); color: var(--sun); }
+
+.sky-sec, .gbox { font-family: "Noto Sans Bengali", system-ui, sans-serif; margin-top: 32px; }
+.sky-sec canvas { aspect-ratio: auto; cursor: default; touch-action: auto; max-height: none; }
+.gst canvas { aspect-ratio: auto; max-height: none; object-fit: fill; }
+.sky-sec #compass { max-width: 420px; margin: 16px auto 0; text-align: left; }
+.gw{max-width:1108px;margin:32px auto 0;padding:0 20px}
+.gbox{background:#111820;color:#fff;border-radius:14px;padding:18px}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.ghead h2{font-size:1.4rem;line-height:1.4}
+.ghead small,.gbox p{color:#9fb0bd;font-size:.8rem}
+.gbtn{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gbtn button{border:0;border-radius:7px;padding:5px 12px;min-width:34px;font-weight:700;background:#f4f7f9;color:#111;cursor:pointer}
+.gbtn button.on{background:#a8dcc8;color:#0b3d36}
+.gst{position:relative;height:clamp(320px,62vw,640px);overflow:hidden;cursor:grab;touch-action:pan-y}
+.gst canvas{position:absolute;inset:0;width:100%;height:100%}
+.gm{position:absolute;pointer-events:none;font-size:.72rem;white-space:nowrap;text-shadow:0 1px 3px #000}
+.gm.country{transform:translate(-50%,-50%)}
+.gm i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#8da2fb;border:1px solid #fff}
+.gm.city i,.gm.sun i{background:#fbbf24}
+.gm.holy i{background:#34d399}
+.gm.city span{position:absolute;left:10px;top:-8px;background:rgba(0,0,0,.8);border-radius:5px;padding:2px 8px;line-height:1.5}
+.gm.city b{display:block;font-size:.9rem}
+.gm.holy span{position:absolute;right:9px;top:-11px;background:#0b4a34;border:1px solid #34d399;border-radius:6px;padding:0 7px;font-weight:700}
+.gm.sun i{left:-11px;top:-11px;width:22px;height:22px;border:0;box-shadow:0 0 18px 6px rgba(251,191,36,.5)}
+.gm.moon i{left:-11px;top:-11px;width:22px;height:22px;border:0;background:#eef1f4;box-shadow:0 0 12px 3px rgba(255,255,255,.45)}
+.gm.moon span{position:absolute;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.7);border-radius:5px;padding:0 7px;text-align:center;font-weight:700;line-height:1.3}
+.gm.moon em{display:block;font-style:normal;font-size:1.8rem}
+#gMoon{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px;font-size:.85rem;pointer-events:none}
+.gm.sun span{position:absolute;top:13px;transform:translateX(-50%);font-weight:700}
+@media (max-width:600px){.gw{margin-top:20px;padding:0 10px}
+.gbox{padding:12px}
+.ghead h2{font-size:1.1rem}
+.gbtn{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.gbtn button{min-height:40px;padding:4px;font-size:.82rem}
+.gst{height:calc(100vw - 20px);max-height:520px;margin-top:8px}
+.gm{font-size:.62rem}
+.gm.city span{padding:1px 5px}
+.gm.city b{font-size:.72rem}
+#gMoon{font-size:.72rem;padding:2px 7px}}
+#gList{list-style:none;padding:12px 0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;font-size:.88rem}
+#gList b{color:#fbbf24;white-space:nowrap}
+@media (max-width:900px){#gList{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){#gList{grid-template-columns:1fr}}
+.gm.city span{z-index:2}
+.gm.holy span{z-index:3}
+.sky-sec{max-width:1068px;margin:24px auto 0;padding:20px 16px;border-radius:14px;background:#07043a;color:#f4f2ff;text-align:center;width:calc(100% - 40px)}
+.sky-sec h2{margin:0 0 8px}
+.sky-sec canvas{display:block;width:100%;max-width:900px;height:auto;margin:auto}
+.sky-sec .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.sky-sec button{font:inherit;padding:6px 24px;border:0;border-radius:6px;background:#ffd23f;color:#07043a;cursor:pointer}
+.sky-sec label{display:flex;align-items:center;gap:8px}
+.sky-sec input{accent-color:#ffd23f;max-width:140px}
+.sky-sec select{font:inherit;padding:4px 8px;border-radius:6px}
+.sky-sec .distances{list-style:none;padding:0;margin:12px 0 0;line-height:1.8}
+.sky-sec p{max-width:60ch;margin:8px auto 0;line-height:1.7}
+@media (max-width:600px){.sky-sec{width:calc(100% - 20px);padding:14px 8px}}
+@media (max-width:600px){.gbtn{grid-template-columns:repeat(5,1fr)}
+.gbtn button{font-size:.75rem;padding:4px 2px}
+#gList{grid-template-columns:repeat(2,1fr);gap:8px;font-size:.76rem}
+#gList b{display:block}
+.sky-sec input{max-width:110px}}
+#liveData{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#liveData li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px;min-width:0}
+#liveData span{display:block;font-size:.8rem;opacity:.8}
+#liveData b{color:#ffd23f;font-size:.95rem}
+@media (max-width:600px){#liveData{grid-template-columns:repeat(2,1fr)}}
+.gline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gtip{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:max-content;max-width:94%;background:rgba(0,0,0,.82);border:1px solid #ff4d6d;border-radius:8px;padding:5px 12px;font-size:.85rem;text-align:center;pointer-events:none;z-index:4}
+#weather { max-width: 1068px; margin: 32px auto 0; padding: 16px 10px; background: #111820; border-radius: 14px; text-align: center; }
+#weather h3 { margin: 16px 0 8px; color: var(--sun); }
+.wx-top button { padding: 4px 14px; margin-left: 6px; }
+#wxMap { position: relative; aspect-ratio: 2 / 1; background-size: 100% 100%; border-radius: 8px; margin-top: 10px; }
+#wxMap button { position: absolute; transform: translate(-50%, -50%); width: 12px; height: 12px; padding: 0; border: 1px solid #fff; border-radius: 50%; }
+#wxMap button span { display: none; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(0,0,0,.82); border-radius: 5px; padding: 0 6px; font-size: 11px; white-space: nowrap; }
+#wxMap button.on span, #wxMap button.bd span { display: block; }
+#wxMap button.bd { width: 16px; height: 16px; border: 3px solid #ff3b4e; box-shadow: 0 0 0 5px rgba(255,59,78,.35); z-index: 2; }
+#wxMap button.bd span { background: #006a4e; font-size: 12px; font-weight: 700; bottom: 18px; }
+#weather ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+#weather li { background: rgba(255,255,255,.07); border-radius: 10px; padding: 8px; font-size: .8rem; }
+#weather li b { display: block; font-size: 1.25rem; color: #fbbf24; }
+#wxBd li { border: 1px solid #006a4e; }
+#sources { max-width: 1068px; margin: 24px auto 0; padding: 16px; background: var(--panel); border-radius: 14px; }
+#sources ul { margin: 8px 0 0 18px; font-size: .85rem; }
+#sources a { color: var(--sun); }
+#weather .rain { display: block; margin-top: 6px; color: #8cc3ea; } #wxRain { color: #8cc3ea; margin-top: 4px; }
+#wxMap button.low span { bottom: auto; top: 13px; }
+#weather .range { display: block; } #weather .range em, #weather .range i { font-style: normal; white-space: nowrap; display: inline-block; } #weather .range em { color: #ff9a8a; } #weather .range i { color: #8cc3ea; }
+.brand { display: inline-flex; float: left; align-items: center; gap: 8px; background: #fff; color: #06231f; border-radius: 12px; padding: 6px 10px; text-align: left; }
+.brand img { width: 36px; height: 44px; }
+.brand p { color: #06231f; font: 700 .85rem/1.35 "Hind Siliguri", sans-serif; }
+.brand span { display: block; }
+header h1 { clear: both; padding-top: 10px; }
+@media (max-width: 380px) { .brand { float: none; margin-bottom: 8px; } }
